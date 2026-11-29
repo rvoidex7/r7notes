@@ -50,7 +50,8 @@ trunk build --release               # static site in dist/ (gitignored)
 | Workflow | Trigger | Does |
 |---|---|---|
 | `ci.yml` | push, PR, manual | Linux: fmt, Clippy, tests, feature matrix, wasm type-checks, browser smoke. Windows: `cargo check --all-targets --all-features --locked` |
-| `ci.yml` → `build-pages` / `deploy` | `main`, after `test`, `lint`, `wasm`, `browser-smoke`, `windows` | `build-pages` builds with Trunk and uploads the artifact; `deploy` publishes it in a separate job (`dist/` is never committed). Splitting them avoids the artifact lookup race. |
+| `ci.yml` → `android` | push, PR, manual | `Check (Android)`: pinned NDK r28.2 and `cargo clippy --lib --target aarch64-linux-android --no-default-features --features gui --locked -- -D warnings`. Type-check/lint only — no APK/AAB or device test. |
+| `ci.yml` → `build-pages` / `deploy` | `main`, after `test`, `lint`, `wasm`, `browser-smoke`, `windows`, `android` | `build-pages` builds with Trunk and uploads the artifact; `deploy` publishes it in a separate job (`dist/` is never committed). Splitting them avoids the artifact lookup race. |
 | `audit.yml` | weekly + manual | `cargo audit`; files an issue per advisory |
 | `release-notes.yml` | tag `v*`, manual, release | Creates/updates the GitHub release body from `CHANGELOG.md` |
 | `build-assets.yml` | tag `v*`, manual | Builds Linux and Windows artifacts and attaches them |
@@ -63,7 +64,7 @@ The Windows check is not decoration: Cargo's `unused_dependencies` lint fired th
 
 1. Move the `[Unreleased]` entries in `CHANGELOG.md` into a new `## [x.y.z]` section.
 2. Commit.
-3. Tag locally: `git tag vx.y.z`. **Pushing and tagging are my call** — the assistant commits locally but does not push, tag, release or manage labels.
+3. **Committing, pushing and tagging are the user's call** — the assistant does not commit without explicit approval, and never pushes, tags, releases or manages labels on its own.
 4. The tag triggers both workflows: release notes come from the CHANGELOG section, binaries are built and attached.
 
 Release notes are **always** derived from the CHANGELOG version section, never from commit messages. Every `v*` tag produces a release with Linux and Windows binaries attached.
@@ -98,9 +99,9 @@ install -Dm644 icons/hicolor/256x256/apps/r7crypto.png \
 - The browser smoke test catches wasm-bindgen init, WebGL and frame-loop boot failures that a type-check cannot see
 - The wasm-only host-only-API lint is part of the gate; its current status is tracked in [[Projects/r7crypto/Roadmap|Roadmap]]
 
-## Not built
+## Not released
 
-macOS, linux-aarch64 and the Android/Play pipeline are not part of the current release flow. Reasons are in [[Projects/r7crypto/Roadmap|Roadmap]]; Android reference notes are kept in the repo's deferred `docs/03`.
+macOS and linux-aarch64 are not part of the current release flow. Android is different: the native target check is in the gate, and Phase 1 produced a local debug APK plus an unsigned Play `.aab`; neither is signed, uploaded or included in a tagged release yet. GitHub release assets stay desktop-only: an `.aab` is a Play upload artifact, not a user-installable download, and the local one is unsigned. Reasons and remaining work are in [[Projects/r7crypto/Roadmap|Roadmap]], the maintained plan is [[Projects/r7crypto/Android-Build|Android Build]], and the repo's deferred `docs/03` is historical reference only.
 
 ## Related
 

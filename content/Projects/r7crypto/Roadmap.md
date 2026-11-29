@@ -59,7 +59,7 @@ Web came before the Play Store because a reader should reach a working experimen
 
 ## Later — Android / Play Store
 
-Reference material is kept in the repo's gitignored `docs/03`. NDK + Gradle + Play signing is real work but deliberately behind the one-click web path. The engineering goal is one commit feeding desktop, web and Play Store builds.
+The current plan is [[Projects/r7crypto/Android-Build|Android Build]]; the repo's gitignored `docs/03` is older reference material. Phase 0 and Phase 1 are done: the `aarch64-linux-android` type-check is in the gate and CI, `android_main` runs the unchanged egui UI, both ABIs are 16 KB-aligned, and Gradle produced a debug APK plus an unsigned `.aab`. The app launched on the 16 KB emulator and a real Android 12 phone; system-bar/cutout insets keep egui inside the safe area and touch input reached egui on both. Play signing, Fastlane/F-Droid metadata and human UX review are still ahead, deliberately behind the one-click web path. The engineering goal is one commit feeding desktop, web and Play Store builds.
 
 ## Later still — system and post-quantum modules
 
@@ -70,7 +70,7 @@ Reference material is kept in the repo's gitignored `docs/03`. NDK + Gradle + Pl
 
 | Target | Why |
 |---|---|
-| Android `.aab` | Not scheduled; NDK + Gradle + Play signing with no current demand |
+| Android Play release | Unsigned `.aab` builds locally; signing, store metadata and submission are not done |
 | macOS `.app` | Unsigned only; Gatekeeper warning on every first launch |
 | linux-aarch64 | CI-only work, not scheduled |
 | AppImage / Flatpak | Packaging maintenance; the tarball is enough for now |

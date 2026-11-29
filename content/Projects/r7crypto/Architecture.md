@@ -170,7 +170,7 @@ The Avalanche heatmap uses `TextureOptions::NEAREST` (or `Painter::rect_filled`)
 
 ### Why `crate-type = ["cdylib", "rlib"]`
 
-The `cdylib` is the wasm module; the deferred Android `.so` would use it too. The `rlib` is for the library and tests.
+The `cdylib` is the wasm module; the planned Android `.so` would use it too, as tracked in [[Projects/r7crypto/Android-Build|Android Build]]. The `rlib` is for the library and tests.
 
 ## Testing strategy
 
