@@ -39,11 +39,12 @@ cargo build --no-default-features
 ```bash
 cargo run --release                 # launch the native app
 ./scripts/check.sh                  # the full local gate
+node scripts/generate-store-metadata.mjs  # refresh Fastlane notes from CHANGELOG.md
 trunk serve                         # web dev server
 trunk build --release               # static site in dist/ (gitignored)
 ```
 
-`./scripts/check.sh` is the one-command local mirror of CI: formatting, Clippy, the test suite, the feature matrix, wasm type-checks, a headless Chromium smoke test of the built web app plus its `--self-test`, and a wasm-only Clippy rule. That last rule rejects host-only APIs such as `std::time::Instant::now`: they compile for `wasm32` but panic in the browser, so native tests alone cannot catch them. CI is authoritative; the script is a convenience, not a replacement.
+`./scripts/check.sh` is the one-command local mirror of CI: formatting, Clippy, the test suite, the feature matrix, wasm type-checks, the Android target check, store-metadata tests and `--check`, a headless Chromium smoke test of the built web app plus its `--self-test`, and a wasm-only Clippy rule. That last rule rejects host-only APIs such as `std::time::Instant::now`: they compile for `wasm32` but panic in the browser, so native tests alone cannot catch them. CI is authoritative; the script is a convenience, not a replacement.
 
 ## CI
 
@@ -51,7 +52,8 @@ trunk build --release               # static site in dist/ (gitignored)
 |---|---|---|
 | `ci.yml` | push, PR, manual | Linux: fmt, Clippy, tests, feature matrix, wasm type-checks, browser smoke. Windows: `cargo check --all-targets --all-features --locked` |
 | `ci.yml` → `android` | push, PR, manual | `Check (Android)`: pinned NDK r28.2 and `cargo clippy --lib --target aarch64-linux-android --no-default-features --features gui --locked -- -D warnings`. Type-check/lint only — no APK/AAB or device test. |
-| `ci.yml` → `build-pages` / `deploy` | `main`, after `test`, `lint`, `wasm`, `browser-smoke`, `windows`, `android` | `build-pages` builds with Trunk and uploads the artifact; `deploy` publishes it in a separate job (`dist/` is never committed). Splitting them avoids the artifact lookup race. |
+| `ci.yml` → `metadata` | push, PR, manual | Node 22; runs the generator unit tests and `scripts/generate-store-metadata.mjs --check`. No network or store credentials. |
+| `ci.yml` → `build-pages` / `deploy` | `main`, after `test`, `lint`, `wasm`, `android`, `metadata`, `browser-smoke`, `windows` | `build-pages` builds with Trunk and uploads the artifact; `deploy` publishes it in a separate job (`dist/` is never committed). Splitting them avoids the artifact lookup race. |
 | `audit.yml` | weekly + manual | `cargo audit`; files an issue per advisory |
 | `release-notes.yml` | tag `v*`, manual, release | Creates/updates the GitHub release body from `CHANGELOG.md` |
 | `build-assets.yml` | tag `v*`, manual | Builds Linux and Windows artifacts and attaches them |
@@ -63,11 +65,20 @@ The Windows check is not decoration: Cargo's `unused_dependencies` lint fired th
 ## Release process
 
 1. Move the `[Unreleased]` entries in `CHANGELOG.md` into a new `## [x.y.z]` section.
-2. Commit.
-3. **Committing, pushing and tagging are the user's call** — the assistant does not commit without explicit approval, and never pushes, tags, releases or manages labels on its own.
-4. The tag triggers both workflows: release notes come from the CHANGELOG section, binaries are built and attached.
+2. Run `node scripts/generate-store-metadata.mjs`.
+3. Commit the `CHANGELOG.md` change and the generated Fastlane changelog together.
+4. **Committing, pushing and tagging are the user's call** — the assistant does not commit without explicit approval, and never pushes, tags, releases or manages labels on its own.
+5. The tag triggers both workflows: release notes come from the CHANGELOG section, binaries are built and attached.
 
 Release notes are **always** derived from the CHANGELOG version section, never from commit messages. Every `v*` tag produces a release with Linux and Windows binaries attached.
+
+## Store metadata
+
+`CHANGELOG.md` is the single source for release and store notes. `scripts/generate-store-metadata.mjs` reads the version from `Cargo.toml`, copies that version's Keep a Changelog `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed` and `Security` bullets into `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, fits them into 500 Unicode characters without rewriting them, and ends with a tag-pinned `Full notes:` link. Internal sections such as `### Tests` are not copied. `--check` is in CI and `./scripts/check.sh`; it fails if the generated file is missing or stale. Play, F-Droid and IzzyOnDroid read the same file, so it must exist in the commit the release tag points at.
+
+The footer is informational, not a store action. F-Droid's client renders `changelogs/<versionCode>.txt` as plain text, so URLs inside it are not clickable; a clickable changelog link is the separate `Changelog:` field in fdroiddata.
+
+The store listing and the app itself must link the privacy policy. The policy is maintained once in [[Projects/r7crypto/Privacy|Privacy Policy]]; Play Console's **App content → Privacy policy** field and the in-app **Privacy** link both point at <https://rvoidex7.github.io/r7notes/Projects/r7crypto/Privacy>.
 
 ## Artifacts
 
@@ -106,4 +117,5 @@ macOS and linux-aarch64 are not part of the current release flow. Android is dif
 ## Related
 
 - [[Projects/r7crypto/Dependencies|Dependencies]]
+- [[Projects/r7crypto/Privacy|Privacy Policy]]
 - [[Projects/r7crypto/Roadmap|Roadmap]]

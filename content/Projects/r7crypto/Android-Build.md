@@ -144,6 +144,7 @@ A tap on the phone's `Learn` tab changed the screen to the XOR lesson, so touch 
 ## Signing and stores
 
 - Use Play App Signing and keep keystores outside the repository; see [app signing](https://developer.android.com/studio/publish/app-signing).
+- The store listing and the in-app footer link the privacy policy at [[Projects/r7crypto/Privacy|Privacy Policy]]; the policy is not duplicated in the repository or the store description.
 - Fastlane is planned but not configured yet. `supply` will consume a signed `.aab`; service-account JSON and upload keystore belong in CI secrets, not in the repo. The authentication mechanism is in [[Android/Rust-and-Egui|Rust and egui on Android]]; see also [Fastlane supply](https://docs.fastlane.tools/actions/supply/).
 - F-Droid builds from source with shared metadata and `fdroidserver`; see [F-Droid documentation](https://f-droid.org/docs/). Version and source-of-truth facts stay in the repository and are linked, not copied into store descriptions.
 - The existing Play Console review-pending submission problem is intentionally deferred and is not a blocker for this build note.
