@@ -57,9 +57,9 @@ No dates. Order matters more than timing. The full internal version lives in the
 
 Web came before the Play Store because a reader should reach a working experiment in one click. Installing an app breaks that path.
 
-## Later — Android / Play Store
+## Android / stores — in progress
 
-The current plan is [[Projects/r7crypto/Android-Build|Android Build]]; the repo's gitignored `docs/03` is older reference material. Phase 0 and Phase 1 are done: the `aarch64-linux-android` type-check is in the gate and CI, `android_main` runs the unchanged egui UI, both ABIs are 16 KB-aligned, and Gradle produced a debug APK plus an unsigned `.aab`. The app launched on the 16 KB emulator and a real Android 12 phone; system-bar/cutout insets keep egui inside the safe area and touch input reached egui on both. Play signing, Fastlane/F-Droid metadata and human UX review are still ahead, deliberately behind the one-click web path. The engineering goal is one commit feeding desktop, web and Play Store builds.
+The maintained plan is [[Projects/r7crypto/Android-Build|Android Build]]; the repo's gitignored `docs/03` is older reference material. Phase 0 and Phase 1 are done: the `aarch64-linux-android` type-check is in the gate and CI, `android_main` runs the unchanged egui UI, both ABIs are 16 KB-aligned, and Gradle produces the debug APK plus the Play `.aab` at the default output. The app launched on the 16 KB emulator and a real Android 12 phone; system-bar/cutout insets keep egui inside the safe area and touch input reached egui on both. The 0.7.0 bundle is with Play for review, Fastlane metadata and screenshots are in the repo, and the v0.7.1 GitHub release carries the signed APK. The Play build predates the launcher-label change, so the next Play upload should be 0.7.1. F-Droid's `fdroiddata` merge request is the next store step. The engineering goal is one commit feeding desktop, web, Play and the independent stores.
 
 ## Later still — system and post-quantum modules
 
@@ -70,7 +70,7 @@ The current plan is [[Projects/r7crypto/Android-Build|Android Build]]; the repo'
 
 | Target | Why |
 |---|---|
-| Android Play release | Unsigned `.aab` builds locally; signing, store metadata and submission are not done |
+| F-Droid | Metadata and the APK build/sign path exist; the fdroiddata merge request is a manual follow-up. Play review is independent |
 | macOS `.app` | Unsigned only; Gatekeeper warning on every first launch |
 | linux-aarch64 | CI-only work, not scheduled |
 | AppImage / Flatpak | Packaging maintenance; the tarball is enough for now |

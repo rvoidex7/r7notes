@@ -44,16 +44,16 @@ Four benefits, one handle:
 | **Verify** | Claims are checkable: golden vectors, adversarial inputs, headless UI tests and CI. |
 | **Make it visible** | The experiment, the evidence and the notes stay connected under one name, so a claim can be followed from here to the running app and back. |
 
-The fourth benefit is about checkability, not a personal portfolio claim. The work is public; anyone can inspect it. For what is shipped and what is still open, see [[Projects/r7crypto/Roadmap|Roadmap]].
+The fourth benefit is checkability: the work is public, so anyone can inspect it. For what is shipped and what is still open, see [[Projects/r7crypto/Roadmap|Roadmap]].
 
 ## Status
 
 | | |
 |---|---|
-| Platforms | Linux, Windows, browser/WASM — one codebase; Android APK/AAB builds and runs locally |
+| Platforms | Linux, Windows, Android, browser/WASM — one codebase; the 0.7.0 bundle is with Play and the v0.7.1 GitHub release carries the signed APK |
 | GUI | `egui` / `eframe`, with screen-reader support via `accesskit` |
 | Tests | 206, plus the feature matrix, wasm type-checks, Android target check and a headless browser smoke test |
-| In progress | Avalanche distribution, benchmark labelling, Two-Time Pad, Android store release |
-| Deferred | Play signing/upload, macOS, aarch64, mobile tab bar |
+| In progress | Avalanche distribution, benchmark labelling, Two-Time Pad; Play review and F-Droid |
+| Deferred | macOS, aarch64, mobile tab bar |
 
 Current release notes and binaries live in the [repository releases](https://github.com/rvoidex7/r7crypto/releases); they are not duplicated here.

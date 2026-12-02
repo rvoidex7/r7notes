@@ -65,6 +65,6 @@ If this policy changes, the updated version will be published at this URL with a
 
 - Questions and bug reports: <https://github.com/rvoidex7/r7crypto/issues>
 - Security reports: use the repository's **Security → Report a vulnerability** link (private advisory)
-- Project notes: <https://rvoidex7.github.io/r7notes/Projects/r7crypto>
+- Project notes: <https://rvoidex7.github.io/r7notes/projects/r7crypto>
 
 This policy page is hosted with the r7notes site. The hosting provider may process standard web-server logs when you visit this page; the app itself does not contact this site.
